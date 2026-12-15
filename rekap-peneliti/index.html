@@ -456,9 +456,9 @@ const label=(t,x,y,sz,col)=>lbl(cx,t,x,y,sz,col);
 
 /* ---------- loop ---------- */
 function size(){const r=$('scene').getBoundingClientRect(),d=devicePixelRatio||1;
- /* HP (lebar < 700px): peta digambar pada ukuran 32px lalu diperkecil agar lebarnya pas dengan layar (sekitar 25 dari 28 kolom terlihat).
+ /* HP (lebar < 700px): peta digambar pada ukuran 32px lalu diskalakan agar tingginya memenuhi layar HP (tanpa ruang kosong); kamera mengikuti tokoh ke kiri-kanan.
     Laptop/komputer: ukuran ubin mengikuti tinggi layar seperti sebelumnya. */
- const phone=r.width<700,T=phone?32:16*Math.max(2,Math.min(4,Math.round(r.height/11/16))),sc=phone?(r.width/(MW-3))/T:1;
+ const phone=r.width<700,T=phone?32:16*Math.max(2,Math.min(4,Math.round(r.height/11/16))),sc=phone?Math.max(r.height/(MH*T),r.width/(MW*T)):1;
  S.sc=sc;S.W=r.width/sc;S.H=r.height/sc;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(d*sc,0,0,d*sc,0,0);cx.imageSmoothingEnabled=false;
  if(T!==S.T||!BASE){S.T=T;bake();}}
 const sro=new ResizeObserver(size);sro.observe($('scene'));
